@@ -33,7 +33,7 @@ export function cellAt(
   if (px < 0 || py < 0) return null;
   const col = Math.floor(px / cellSize);
   const row = Math.floor(py / cellSize);
-  if (col < 0 || col >= cols || row < 0 || row >= rows) return null;
+  if (col >= cols || row >= rows) return null;
   return { row, col };
 }
 

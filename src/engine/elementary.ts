@@ -22,7 +22,7 @@ export function tableToRule(table: Uint8Array): number {
 
 /** One generation.
  *  - "wrap": toroidal; the missing neighbor is the cell at the other end.
- *  - "book": the note's rule; the missing neighbor is treated as absent (0). */
+ *  - "book": the missing neighbor is treated as absent (zero-padded). */
 export function step(row: Row, table: Uint8Array, edge: EdgeMode): Row {
   const n = row.length;
   const next = new Uint8Array(n);

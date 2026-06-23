@@ -68,8 +68,7 @@ export class ExploreMode {
     this.refresh();
   }
 
-  private onState(s: ReturnType<Store["get"]>, prev?: ReturnType<Store["get"]>): void {
-    if (!prev) return;
+  private onState(s: ReturnType<Store["get"]>, prev: ReturnType<Store["get"]>): void {
     if (
       s.rule !== prev.rule ||
       s.width !== prev.width ||

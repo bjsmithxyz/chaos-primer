@@ -22,7 +22,7 @@ export class Store {
     this.state = initial;
   }
 
-  get(): AppState {
+  get(): Readonly<AppState> {
     return this.state;
   }
 
