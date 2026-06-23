@@ -13,9 +13,15 @@ body {
   color: var(--chrome-text);
 }
 .mode { display: flex; gap: 16px; padding: 16px; align-items: flex-start; }
-.stage { overflow: auto; max-height: calc(100vh - 32px); background: var(--paper-bg); padding: 8px; border-radius: 6px; }
+.mode.explore { justify-content: center; }
+.stage { overflow: auto; max-width: 100%; max-height: calc(100vh - 32px); background: var(--paper-bg); padding: 8px; border-radius: 6px; }
 .grid-canvas { display: block; image-rendering: pixelated; }
-.sidebar { width: 280px; display: flex; flex-direction: column; gap: 16px; }
+.sidebar { position: fixed; top: 16px; right: 16px; z-index: 30; width: 280px; max-height: calc(100vh - 32px); display: flex; flex-direction: column; align-items: flex-end; gap: 16px; overflow: auto; }
+.sidebar-content { display: flex; flex-direction: column; gap: 16px; width: 100%; }
+.sidebar.collapsed { width: auto; }
+.sidebar.collapsed .sidebar-content { display: none; }
+.sidebar-toggle { width: 36px; height: 36px; font-size: 16px; line-height: 1; background: var(--chrome-panel); color: var(--chrome-text); border: 1px solid #39414f; border-radius: 6px; cursor: pointer; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4); }
+.sidebar-toggle:hover { border-color: var(--chrome-accent); }
 .controls, .truth-table, .badge-row { background: var(--chrome-panel); padding: 12px; border-radius: 6px; }
 .controls { display: flex; flex-direction: column; gap: 8px; }
 .field { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
@@ -43,7 +49,7 @@ input[type="number"], input[type="range"] { background: #11141a; color: var(--ch
 figure { margin: 0; background: var(--paper-bg); padding: 8px; border-radius: 6px; }
 figcaption { color: #333; font-size: 12px; margin-bottom: 4px; }
 .info { padding: 0 16px; color: #c2c8d2; }
-.walk-panel { background: var(--chrome-panel); padding: 16px; border-radius: 6px; margin: 16px; }
+.walk-panel { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 20; width: min(560px, calc(100vw - 48px)); background: var(--chrome-panel); padding: 16px; border-radius: 8px; margin: 0; border: 1px solid #39414f; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5); }
 .walk-title { margin: 0 0 8px; }
 .walk-nav { display: flex; align-items: center; gap: 12px; margin-top: 12px; }
 .walk-nav button { background: #2a313d; color: var(--chrome-text); border: 1px solid #39414f; border-radius: 4px; padding: 6px 12px; cursor: pointer; }

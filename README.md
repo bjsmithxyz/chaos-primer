@@ -10,9 +10,13 @@ Built from a hand-drawn graph-paper walkthrough — turned into a live demo.
 
 - **Walkthrough** — a guided tour: order from a single seed, chaos from a random
   start, extinction, and the single-cell "box 20" mutation that makes life erupt.
+  The step info box floats as a bottom-center overlay so the simulation stays
+  front and center.
 - **Explore** — sandbox any rule (default 22): editable start row, adjustable
   width/speed, a live truth table (click to edit the rule), trio-parent hover
-  highlight, and an extinct / periodic / chaotic outcome readout.
+  highlight, and an extinct / periodic / chaotic outcome readout. The control
+  panel pins to the top-right and collapses to a ⚙ button, keeping the grid
+  centered with no horizontal scroll.
 - **Sensitivity** — two boards from near-identical starts; flip one cell and see
   where they diverge.
 - **Convergence** — several different starts under one rule; detect when two
