@@ -28,15 +28,30 @@ export class ExploreMode {
     this.badge = el("span", { className: "badge" });
 
     const sidebar = el("div", { className: "sidebar" });
-    this.truthTable = new TruthTable(sidebar, store);
-    this.controls = new Controls(sidebar, store, {
+    const content = el("div", { className: "sidebar-content" });
+    const toggle = el("button", {
+      className: "sidebar-toggle",
+      type: "button",
+      title: "Hide controls",
+      textContent: "✕",
+    });
+    toggle.setAttribute("aria-expanded", "true");
+    toggle.addEventListener("click", () => {
+      const collapsed = sidebar.classList.toggle("collapsed");
+      toggle.textContent = collapsed ? "⚙" : "✕";
+      toggle.title = collapsed ? "Show controls" : "Hide controls";
+      toggle.setAttribute("aria-expanded", String(!collapsed));
+    });
+    this.truthTable = new TruthTable(content, store);
+    this.controls = new Controls(content, store, {
       step: () => this.stepOnce(),
       reset: () => this.reset(),
       randomize: () => store.set({ startRow: randomRow(store.get().width) }),
     });
-    sidebar.append(el("div", { className: "badge-row" }, [
+    content.append(el("div", { className: "badge-row" }, [
       el("span", { textContent: "Outcome: " }), this.badge,
     ]));
+    sidebar.append(toggle, content);
 
     const stage = el("div", { className: "stage" }, [this.canvas]);
     this.root.append(el("div", { className: "mode explore" }, [stage, sidebar]));
