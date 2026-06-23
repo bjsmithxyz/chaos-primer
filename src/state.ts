@@ -12,7 +12,7 @@ export interface AppState {
   mode: Mode;
 }
 
-type Listener = (state: AppState) => void;
+type Listener = (state: AppState, prev: AppState) => void;
 
 export class Store {
   private state: AppState;
@@ -27,8 +27,9 @@ export class Store {
   }
 
   set(patch: Partial<AppState>): void {
+    const prev = this.state;
     this.state = { ...this.state, ...patch };
-    for (const l of this.listeners) l(this.state);
+    for (const l of this.listeners) l(this.state, prev);
   }
 
   subscribe(listener: Listener): () => void {

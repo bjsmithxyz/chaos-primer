@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import {
-  empty, singleCenter, fromBits, randomRow,
+  singleCenter, fromBits, randomRow,
   mutationBase, mutationVariant, MUTATION_INDEX, MUTATION_WIDTH,
 } from "../src/presets";
 import { ruleToTable, step, isEmpty, type Row } from "../src/engine/elementary";

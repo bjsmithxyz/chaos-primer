@@ -19,6 +19,7 @@ describe("Store", () => {
     const store = new Store(base);
     const seen = vi.fn();
     store.subscribe(seen);
+    store.subscribe((s, prev) => { void s; expect(prev.rule).toBe(22); });
     store.set({ rule: 90 });
     expect(store.get().rule).toBe(90);
     expect(store.get().width).toBe(9);
